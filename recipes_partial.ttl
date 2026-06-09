@@ -4,80 +4,181 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-# ---- Cuisine classes (SKOS-labeled) ----
+# ── Classes ──────────────────────────────────────────────────────
+:Recipe     a rdfs:Class .
+:Cuisine    a rdfs:Class .
+:Ingredient a rdfs:Class .
+:Author     a rdfs:Class .
 
+# ── Cuisines ─────────────────────────────────────────────────────
 :Italian a :Cuisine ;
     skos:prefLabel "Italian" ;
     skos:altLabel  "italiano" .
 
 :Thai a :Cuisine ;
     skos:prefLabel "Thai" ;
-    skos:altLabel  "ไทย" .
+    skos:altLabel  "Siamese" .
 
-# TODO: add at least one more cuisine class with skos:prefLabel + skos:altLabel
-# so the 10 recipes you add can use a third cuisine. For Q2 in queries.py to
-# exercise the altLabel path, at least one recipe must use a cuisine whose
-# label only matches via skos:altLabel.
+:Mexican a :Cuisine ;
+    skos:prefLabel "Mexican" ;
+    skos:altLabel  "Mexicano" .
 
-# ---- Ingredient classes (SKOS-labeled) ----
+:Japanese a :Cuisine ;
+    skos:prefLabel "Japanese" ;
+    skos:altLabel  "Nihon ryori" .
 
+:French a :Cuisine ;
+    skos:prefLabel "French" ;
+    skos:altLabel  "français" .
+
+:Indian a :Cuisine ;
+    skos:prefLabel "Indian" ;
+    skos:altLabel  "Desi" .
+
+# ── Ingredients ──────────────────────────────────────────────────
 :eggplant a :Ingredient ;
     skos:prefLabel "eggplant" ;
     skos:altLabel  "aubergine" .
 
-:basil a :Ingredient ;
-    skos:prefLabel "basil" ;
-    skos:altLabel  "sweet basil" .
+:chicken a :Ingredient ;
+    skos:prefLabel "chicken" ;
+    skos:altLabel  "poulet" .
 
-:chili a :Ingredient ;
-    skos:prefLabel "chili" ;
-    skos:altLabel  "chile" .
+:tofu a :Ingredient ;
+    skos:prefLabel "tofu" ;
+    skos:altLabel  "bean curd" .
 
-# ---- Authors ----
+:beef a :Ingredient ;
+    skos:prefLabel "beef" ;
+    skos:altLabel  "boeuf" .
 
-:authorAlice a :Author ; :name "Alice Romano" .
-:authorBruno a :Author ; :name "Bruno Tanaka" .
+:salmon a :Ingredient ;
+    skos:prefLabel "salmon" ;
+    skos:altLabel  "saumon" .
 
-# TODO: add a few more :Author resources for your recipes to reference.
+:lentils a :Ingredient ;
+    skos:prefLabel "lentils" ;
+    skos:altLabel  "dal" .
 
-# ---- Recipes (5 pre-filled; extend to 15) ----
+:pasta a :Ingredient ;
+    skos:prefLabel "pasta" ;
+    skos:altLabel  "noodles" .
 
+:shrimp a :Ingredient ;
+    skos:prefLabel "shrimp" ;
+    skos:altLabel  "prawn" .
+
+# ── Authors ───────────────────────────────────────────────────────
+:author_sofia  a :Author ; rdfs:label "Sofia Ricci" .
+:author_kai    a :Author ; rdfs:label "Kai Nakamura" .
+:author_yara   a :Author ; rdfs:label "Yara Hassan" .
+:author_lin    a :Author ; rdfs:label "Lin Chen" .
+:author_marco  a :Author ; rdfs:label "Marco Bianchi" .
+:author_priya  a :Author ; rdfs:label "Priya Sharma" .
+:author_tomas  a :Author ; rdfs:label "Tomas Novak" .
+
+# ── Recipes (15) ─────────────────────────────────────────────────
 :recipe001 a :Recipe ;
     :name              "Eggplant Parmigiana" ;
     :cuisine           :Italian ;
     :primaryIngredient :eggplant ;
-    :author            :authorAlice ;
+    :author            :author_sofia ;
     :year              2018 .
 
 :recipe002 a :Recipe ;
-    :name              "Basil Pesto Pasta" ;
-    :cuisine           :Italian ;
-    :primaryIngredient :basil ;
-    :author            :authorAlice ;
-    :year              2021 .
+    :name              "Pad Thai" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :chicken ;
+    :author            :author_kai ;
+    :year              2020 .
 
 :recipe003 a :Recipe ;
-    :name              "Thai Basil Stir Fry" ;
-    :cuisine           :Thai ;
-    :primaryIngredient :basil ;
-    :author            :authorBruno ;
-    :year              2022 .
+    :name              "Tacos al Pastor" ;
+    :cuisine           :Mexican ;
+    :primaryIngredient :beef ;
+    :author            :author_yara ;
+    :year              2017 .
 
 :recipe004 a :Recipe ;
-    :name              "Chili Garlic Noodles" ;
-    :cuisine           :Thai ;
-    :primaryIngredient :chili ;
-    :author            :authorBruno ;
-    :year              2019 .
+    :name              "Miso Ramen" ;
+    :cuisine           :Japanese ;
+    :primaryIngredient :tofu ;
+    :author            :author_lin ;
+    :year              2021 .
 
 :recipe005 a :Recipe ;
-    :name              "Eggplant Curry" ;
-    :cuisine           :Thai ;
+    :name              "Spaghetti Carbonara" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :pasta ;
+    :author            :author_marco ;
+    :year              2019 .
+
+:recipe006 a :Recipe ;
+    :name              "Risotto ai Funghi" ;
+    :cuisine           :Italian ;
     :primaryIngredient :eggplant ;
-    :author            :authorBruno ;
+    :author            :author_sofia ;
+    :year              2022 .
+
+:recipe007 a :Recipe ;
+    :name              "Coq au Vin" ;
+    :cuisine           :French ;
+    :primaryIngredient :chicken ;
+    :author            :author_tomas ;
     :year              2023 .
 
-# TODO: add 10 more recipes (recipe006..recipe015) following the same pattern.
-# Use a mix of years from 2015 through 2024 so the post-2020 query (Q3) has
-# interesting boundaries. At least one recipe must use a cuisine whose label
-# match only succeeds via skos:altLabel — Q2's autograder verifies this.
+:recipe008 a :Recipe ;
+    :name              "Green Curry" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :shrimp ;
+    :author            :author_kai ;
+    :year              2021 .
+
+:recipe009 a :Recipe ;
+    :name              "Chicken Tikka Masala" ;
+    :cuisine           :Indian ;
+    :primaryIngredient :chicken ;
+    :author            :author_priya ;
+    :year              2022 .
+
+:recipe010 a :Recipe ;
+    :name              "Sushi Rolls" ;
+    :cuisine           :Japanese ;
+    :primaryIngredient :salmon ;
+    :author            :author_lin ;
+    :year              2015 .
+
+:recipe011 a :Recipe ;
+    :name              "Dal Makhani" ;
+    :cuisine           :Indian ;
+    :primaryIngredient :lentils ;
+    :author            :author_priya ;
+    :year              2016 .
+
+:recipe012 a :Recipe ;
+    :name              "Osso Buco" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :beef ;
+    :author            :author_marco ;
+    :year              2024 .
+
+:recipe013 a :Recipe ;
+    :name              "Tom Yum Soup" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :shrimp ;
+    :author            :author_kai ;
+    :year              2023 .
+
+:recipe014 a :Recipe ;
+    :name              "Enchiladas Verdes" ;
+    :cuisine           :Mexican ;
+    :primaryIngredient :chicken ;
+    :author            :author_yara ;
+    :year              2024 .
+
+:recipe015 a :Recipe ;
+    :name              "Bouillabaisse" ;
+    :cuisine           :French ;
+    :primaryIngredient :salmon ;
+    :author            :author_tomas ;
+    :year              2016 .

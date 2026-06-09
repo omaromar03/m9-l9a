@@ -1,38 +1,53 @@
-"""Three SPARQL queries against the recipes ontology.
-
-Each function returns a SPARQL query string. The autograder parses your TTL
-file with rdflib and runs each query both in-memory and against the live
-Fuseki endpoint at http://localhost:3030/recipes/sparql.
-"""
+NS = "http://aispire.example.org/recipes/"
 
 
 def q1():
-    """Q1 — List all recipes and their names.
+    """List all recipes and their names. Variables: ?recipe ?name. 15 rows."""
+    return """
+PREFIX :    <http://aispire.example.org/recipes/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
-    Variables in the SELECT: ?recipe ?name.
-    Returns: 15 rows once the TTL has been extended to 15 recipes.
-    """
-    # TODO: write a SELECT that returns every :Recipe instance and its :name.
-    return ""
+SELECT ?recipe ?name
+WHERE {
+    ?recipe a :Recipe ;
+            :name ?name .
+}
+ORDER BY ?name
+"""
 
 
 def q2():
-    """Q2 — List all Italian recipes matching either skos:prefLabel "Italian"
-    OR skos:altLabel "italiano".
+    """Italian recipes matched via prefLabel OR altLabel. Variables: ?recipe ?name."""
+    return """
+PREFIX :    <http://aispire.example.org/recipes/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-    Variables in the SELECT: ?recipe ?name.
-    The query must NOT silently miss recipes whose cuisine is only matched
-    via skos:altLabel. Use the SKOS disambiguation pattern from reading §7.
-    """
-    # TODO: write a SELECT that filters on Italian cuisine via prefLabel OR altLabel.
-    return ""
+SELECT ?recipe ?name
+WHERE {
+    ?recipe a :Recipe ;
+            :name    ?name ;
+            :cuisine ?cuisine .
+
+    { ?cuisine skos:prefLabel "Italian" }
+    UNION
+    { ?cuisine skos:altLabel  "italiano" }
+}
+ORDER BY ?name
+"""
 
 
 def q3():
-    """Q3 — List recipes published after 2020 with their primary ingredient.
+    """Recipes published after 2020 with their primary ingredient URI. Variables: ?recipe ?ingredient."""
+    return """
+PREFIX : <http://aispire.example.org/recipes/>
 
-    Variables in the SELECT: ?recipe ?ingredient.
-    Return the ingredient resource (URI), not its label. Use FILTER (?year > 2020).
-    """
-    # TODO: write a SELECT joining :year, :primaryIngredient, with a year FILTER.
-    return ""
+SELECT ?recipe ?ingredient
+WHERE {
+    ?recipe a :Recipe ;
+            :year              ?year ;
+            :primaryIngredient ?ingredient .
+
+    FILTER (?year > 2020)
+}
+ORDER BY ?recipe
+"""
